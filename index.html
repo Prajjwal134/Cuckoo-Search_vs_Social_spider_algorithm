@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuckoo Search vs Social Spider Optimization | Interactive Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div><div class="eyebrow">NATURE-INSPIRED COMPUTING · AAT SIMULATION LAB</div><h1>Cuckoo Search <span>vs</span> Social Spider Optimization</h1><p>Watch the biological behaviour, follow each algorithm step by step, and compare their search performance.</p></div>
+  <div class="header-chip">2 algorithms · live simulation · comparative analysis</div>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-tab="lab">Simulation Lab</button>
+  <button class="tab" data-tab="compare">Comparative Analysis</button>
+  <button class="tab" data-tab="theory">How the algorithms work</button>
+</nav>
+<main>
+<section id="lab" class="tabpage active">
+  <div class="toolbar">
+    <div><label for="functionSelect">Benchmark function</label><select id="functionSelect"><option value="sphere">Sphere function</option><option value="rastrigin">Rastrigin function</option><option value="rosenbrock">Rosenbrock function</option></select></div>
+    <div><label for="speedSelect">Animation speed</label><select id="speedSelect"><option value="slow">Slow · teaching mode</option><option value="normal" selected>Normal</option><option value="fast">Fast</option></select></div>
+    <div class="toolbar-actions"><button id="playAll" class="primary">▶ Play both</button><button id="pauseAll" class="secondary">Ⅱ Pause</button><button id="resetAll" class="secondary">↻ Reset</button></div>
+  </div>
+  <div class="intro-note"><strong>How to use:</strong> Select a benchmark, press <em>Next step</em> to teach one operation at a time, or press <em>Play</em> to watch the full process. The creatures are animated biological illustrations; their positions and fitness values represent candidate solutions in the optimization search space.</div>
+  <div class="sim-grid">
+    <article class="sim-card cuckoo-card">
+      <div class="sim-head"><div><div class="species">ALGORITHM 01</div><h2>🐦 Cuckoo Search</h2><p>Brood parasitism · nests · eggs · Lévy flights</p></div><span class="status" id="csStatus">Ready</span></div>
+      <div class="scene cuckoo-scene">
+        <div class="scene-label">CUCKOO BIRD · HOST NESTS · EGGS</div>
+        <div class="forest"></div>
+        <div class="bird-wrap" id="birdWrap">
+          <svg class="bird" viewBox="0 0 180 130" aria-label="Illustration of a cuckoo bird">
+            <path d="M29 78 Q9 64 4 38 Q34 53 53 61 Q69 39 103 43 Q137 45 145 72 Q153 93 128 105 Q92 122 60 99Z" fill="#6f7780" stroke="#303b43" stroke-width="4"/>
+            <path d="M53 66 Q82 49 119 72 Q91 85 62 91Z" fill="#b9a58b" stroke="#303b43" stroke-width="3"/>
+            <path d="M113 52 Q130 23 153 32 Q169 40 153 57 L138 69Z" fill="#737c84" stroke="#303b43" stroke-width="4"/>
+            <path d="M151 42 L178 49 L153 55Z" fill="#d7a64c" stroke="#493a26" stroke-width="2"/>
+            <circle cx="151" cy="39" r="4.5" fill="#fff"/><circle cx="152" cy="39" r="2" fill="#111"/>
+            <path d="M69 100 L64 120 M88 105 L90 122" stroke="#b77d36" stroke-width="4" stroke-linecap="round"/>
+            <path d="M59 122 L48 126 M90 122 L102 126" stroke="#b77d36" stroke-width="4" stroke-linecap="round"/>
+            <path d="M28 78 Q4 80 1 100 Q25 94 46 91" fill="#515b64" stroke="#303b43" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="nest-row" id="nestRow">
+          <div class="nest" data-nest="0"><div class="nest-eggs"></div><span>Nest A</span></div>
+          <div class="nest" data-nest="1"><div class="nest-eggs"></div><span>Nest B</span></div>
+          <div class="nest" data-nest="2"><div class="nest-eggs"></div><span>Nest C</span></div>
+          <div class="nest" data-nest="3"><div class="nest-eggs"></div><span>Nest D</span></div>
+        </div>
+        <div class="scene-caption" id="csSceneCaption">The cuckoo is ready to choose a host nest.</div>
+      </div>
+      <div class="step-panel"><div class="step-top"><b id="csStepTitle">Step 0 · Initialize nests</b><span id="csStepCount">0 / 6</span></div><p id="csExplanation">Each nest represents one candidate solution. The algorithm begins with a population of nests.</p><div class="progress"><i id="csProgress"></i></div><div class="step-actions"><button id="csPrev" class="secondary">← Previous</button><button id="csNext" class="primary">Next step →</button><button id="csPlay" class="secondary">▶ Play</button></div><div id="crowDecision" class="decision-box" hidden><b>Host crow decision:</b><button id="crowDetect" class="secondary">Crow detects egg</button><button id="crowMisses" class="secondary">Crow does not detect egg</button></div></div>
+      <div class="metric-row"><div><small>Best fitness</small><strong id="csFitness">—</strong></div><div><small>Current iteration</small><strong id="csIteration">0</strong></div><div><small>Candidate nests</small><strong id="csNests">4</strong></div></div>
+    </article>
+    <article class="sim-card spider-card">
+      <div class="sim-head"><div><div class="species">ALGORITHM 02</div><h2>🕷 Social Spider Optimization</h2><p>Communal web · vibrations · cooperation · mating</p></div><span class="status" id="ssoStatus">Ready</span></div>
+      <div class="scene spider-scene">
+        <div class="scene-label">SPIDER COLONY · COMMUNAL WEB · VIBRATIONS</div>
+        <svg class="web" viewBox="0 0 600 330" preserveAspectRatio="xMidYMid meet">
+          <g fill="none" stroke="#d9e6e8" stroke-width="1.4" opacity=".8">
+            <circle cx="300" cy="160" r="42"/><circle cx="300" cy="160" r="82"/><circle cx="300" cy="160" r="122"/><circle cx="300" cy="160" r="162"/>
+            <path d="M300 0V320 M140 160H460 M187 47L413 273 M413 47L187 273 M230 8L370 312 M370 8L230 312 M140 80L460 240 M140 240L460 80"/>
+          </g>
+          <g id="vibrationWaves" fill="none" stroke="#f5bd54" stroke-width="3" opacity="0"><circle cx="300" cy="160" r="25"/><circle cx="300" cy="160" r="48"/><circle cx="300" cy="160" r="72"/></g>
+        </svg>
+        <div class="spider-colony" id="spiderColony">
+          <div class="spider female" data-spider="0" style="left:18%;top:24%"><span>F1</span></div>
+          <div class="spider female" data-spider="1" style="left:69%;top:21%"><span>F2</span></div>
+          <div class="spider female" data-spider="2" style="left:31%;top:68%"><span>F3</span></div>
+          <div class="spider male" data-spider="3" style="left:73%;top:67%"><span>M1</span></div>
+          <div class="spider male" data-spider="4" style="left:48%;top:43%"><span>M2</span></div>
+        </div>
+        <div class="scene-caption" id="ssoSceneCaption">Spiders are positioned on the communal web.</div>
+      </div>
+      <div class="step-panel"><div class="step-top"><b id="ssoStepTitle">Step 0 · Initialize colony</b><span id="ssoStepCount">0 / 6</span></div><p id="ssoExplanation">The search population is divided into female and male spiders. Each spider represents a candidate solution.</p><div class="progress"><i id="ssoProgress"></i></div><div class="step-actions"><button id="ssoPrev" class="secondary">← Previous</button><button id="ssoNext" class="primary">Next step →</button><button id="ssoPlay" class="secondary">▶ Play</button></div></div>
+      <div class="metric-row"><div><small>Best fitness</small><strong id="ssoFitness">—</strong></div><div><small>Current iteration</small><strong id="ssoIteration">0</strong></div><div><small>Colony</small><strong>3♀ + 2♂</strong></div></div>
+    </article>
+  </div>
+
+  <div class="analysis-card step-convergence-card">
+    <div class="step-chart-heading">
+      <div><div class="eyebrow">LIVE STEP-BY-STEP FITNESS</div><h2>Convergence Graph — Updates with Each Algorithm Step</h2>
+      <p>Use Previous / Next / Play on either algorithm above. Its curve advances only when that algorithm advances.</p></div>
+      <div class="step-chart-legend"><span class="cs-legend">● Cuckoo Search</span><span class="sso-legend">● Social Spider Optimization</span></div>
+    </div>
+    <canvas id="stepConvergenceChart" width="1000" height="390"></canvas>
+    <div class="step-chart-status">
+      <span><b>CS:</b> <strong id="stepGraphCS">—</strong></span>
+      <span><b>SSO:</b> <strong id="stepGraphSSO">—</strong></span>
+      <span class="step-graph-note">Illustrative teaching values · not experimental benchmark results</span>
+    </div>
+  </div>
+</section>
+
+<section id="compare" class="tabpage">
+  <div class="section-heading"><div class="eyebrow">EXPERIMENTAL RESULTS · MULTI-RUN BENCHMARK</div><h2>Comparative Analysis Dashboard</h2><p>Runs the actual Cuckoo Search and Social Spider Optimization procedures in this browser. Both algorithms receive the same benchmark, dimension, population size, iteration limit and independent-run count. Lower objective value is better.</p></div>
+  <div class="compare-controls advanced-controls">
+    <label>Benchmark <select id="compareFunction"><option value="sphere">Sphere</option><option value="rastrigin">Rastrigin</option><option value="rosenbrock">Rosenbrock</option></select></label>
+    <label>Dimensions <select id="dimensionSelect"><option>2</option><option selected>10</option><option>20</option><option>30</option></select></label>
+    <label>Population <input id="populationSelect" type="number" min="10" max="80" value="30"></label>
+    <label>Iterations <input id="iterationSelect" type="number" min="20" max="500" value="150"></label>
+    <label>Independent runs <input id="runSelect" type="number" min="5" max="50" value="20"></label>
+    <button id="runCompare" class="primary">▶ Run fair comparison</button>
+    <button id="exportCompare" class="secondary" disabled>↓ Export CSV</button>
+  </div>
+  <div class="analysis-note"><b>Experimental protocol:</b> same function, search bounds, dimension, population, iteration count and run count. Each run uses a recorded deterministic seed. Objective evaluations and runtime are measured separately; runtime depends on the computer/browser. This dashboard is separate from the illustrative bird/spider animation above.</div>
+  <div class="comparison-grid">
+    <div class="result-card"><div class="result-title">🐦 Cuckoo Search</div><div class="big-number" id="compareCS">—</div><small>Mean final best fitness across runs</small><div class="bar"><i id="barCS"></i></div></div>
+    <div class="result-card"><div class="result-title">🕷 Social Spider Optimization</div><div class="big-number" id="compareSSO">—</div><small>Mean final best fitness across runs</small><div class="bar"><i id="barSSO"></i></div></div>
+  </div>
+  <div class="analysis-card">
+    <h3>Performance summary</h3>
+    <div class="winner-strip" id="winnerText">Configure the experiment and run the comparison. The winner will be calculated from the measured results, not predetermined.</div>
+    <div class="table-wrap"><table><thead><tr><th>Evaluation metric</th><th>Cuckoo Search</th><th>Social Spider</th><th>Better direction / interpretation</th></tr></thead><tbody id="metricTable"><tr><td colspan="4">No experiment has been run yet.</td></tr></tbody></table></div>
+  </div>
+  <div class="analysis-card chart-grid">
+    <div><h3>Mean convergence curve</h3><p>Best-so-far fitness against iteration, averaged over independent runs. Log scale is used where appropriate.</p><canvas id="convergenceChart" width="720" height="330"></canvas></div>
+    <div><h3>Run-to-run solution quality</h3><p>Final best fitness from each independent run. A tighter distribution indicates more consistent outcomes.</p><canvas id="distributionChart" width="720" height="330"></canvas></div>
+  </div>
+  <div class="analysis-card">
+    <h3>Algorithmic differences and what the metrics tell us</h3>
+    <div class="factor-grid">
+      <div><b>Solution quality</b><p>Best, mean, median and worst final objective values. Lower is better for minimization.</p></div>
+      <div><b>Convergence speed</b><p>Compare mean best-so-far fitness at the same iteration checkpoints.</p></div>
+      <div><b>Robustness</b><p>Standard deviation and run-to-run distribution show sensitivity to random initialization.</p></div>
+      <div><b>Computational effort</b><p>Objective-function evaluations count calls to the benchmark; wall-clock time is browser/device dependent.</p></div>
+      <div><b>Population diversity</b><p>Mean pairwise Euclidean distance in the final population estimates remaining search spread.</p></div>
+      <div><b>Search mechanisms</b><p>CS uses Lévy-flight candidate generation and nest discovery/replacement. SSO uses vibration-based female/male movement and mating.</p></div>
+    </div>
+    <p class="disclaimer">Do not claim that one algorithm is universally superior. The conclusion must be restricted to the selected functions, dimensions, parameter settings, evaluation budget and tested seeds. For a formal report, repeat the same protocol for all three benchmark functions and preserve the exported CSV.</p>
+  </div>
+  <div class="analysis-card"><h3>Side-by-side biological step replay</h3><p>This is the teaching animation only; it is not used to calculate the statistical results above.</p><div class="compare-live-grid"><div><b>🐦 Cuckoo Search</b><p id="liveCS">Waiting to start</p><div class="progress"><i id="liveCSBar"></i></div></div><div><b>🕷 Social Spider</b><p id="liveSSO">Waiting to start</p><div class="progress"><i id="liveSSOBar"></i></div></div></div><div class="step-actions"><button id="comparePlay" class="primary">▶ Play comparison</button><button id="comparePause" class="secondary">Ⅱ Pause</button><button id="compareReset" class="secondary">↻ Reset</button></div></div>
+</section>
+
+<section id="theory" class="tabpage">
+  <div class="section-heading"><div class="eyebrow">LEARNING GUIDE</div><h2>How each algorithm works</h2><p>The sequence below follows the key concepts in the lecture materials supplied for this AAT.</p></div>
+  <div class="theory-grid">
+    <div class="theory-card"><h3>🐦 Cuckoo Search</h3><ol><li>Generate an initial population of host nests.</li><li>A cuckoo lays an egg in a randomly selected nest.</li><li>Generate a new candidate using Lévy flight.</li><li>Compare the cuckoo egg's fitness with the host egg.</li><li>If the cuckoo egg is better, replace the host egg.</li><li>With discovery probability <code>pa</code>, some nests are abandoned and replaced.</li><li>Repeat until the stopping condition is met; return the best nest.</li></ol></div>
+    <div class="theory-card"><h3>🕷 Social Spider Optimization</h3><ol><li>Initialize a population and divide it into female and male spiders.</li><li>Evaluate each spider; its weight represents solution quality.</li><li>Spiders transmit vibrations through the communal web.</li><li>Female cooperative operator: attraction or repulsion according to vibration and probability.</li><li>Male cooperative operator: dominant males move toward females; non-dominant males move toward the male population centre.</li><li>Mating operator: dominant male and nearby females generate offspring.</li><li>Replace the worst spider if offspring is better; repeat.</li></ol></div>
+  </div>
+</section>
+</main>
+<footer>Nature-Inspired Computing AAT · Educational simulation · Run locally on your computer</footer>
+<script src="app.js"></script>
+</body></html>
